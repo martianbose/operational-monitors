@@ -11,6 +11,8 @@ calculates energy cost, identifies peak demand, and flags abnormal consumption.
 - Identify the building's peak electrical demand
 - Detect abnormal readings using configurable operating rules
 - Produce a command-line energy report
+- Store interval readings persistently in SQLite
+- Submit readings and retrieve energy summaries through FastAPI
 - Verify calculations with automated tests
 
 ## Quick start
@@ -20,10 +22,18 @@ Requires Python 3.10 or newer.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python -m pip install -e ".[test]"
 building-energy simulate --scenario after-hours-waste
 building-energy analyze data/sample_readings.csv
 ```
+
+Start the API:
+
+```bash
+building-energy serve
+```
+
+Then open <http://127.0.0.1:8000/docs> to test the endpoints interactively.
 
 Run the tests:
 
@@ -44,9 +54,7 @@ real building using its size, equipment, schedule, tariff, and historical data.
 
 ## Roadmap
 
-1. SQLite persistence and a FastAPI ingestion service
-2. Interactive energy, cost, and carbon dashboard
-3. Tariff schedules and peak-demand charges
-4. Baseline forecasting and anomaly detection
-5. Equipment scheduling recommendations and cloud deployment
-
+1. Interactive energy, cost, and carbon dashboard
+2. Tariff schedules and peak-demand charges
+3. Baseline forecasting and anomaly detection
+4. Equipment scheduling recommendations and cloud deployment

@@ -20,6 +20,9 @@ def build_parser() -> argparse.ArgumentParser:
     simulation.add_argument("--intervals", type=int, default=96)
     analysis = commands.add_parser("analyze", help="analyze a CSV file")
     analysis.add_argument("csv_file")
+    server = commands.add_parser("serve", help="start the web API")
+    server.add_argument("--host", default="127.0.0.1")
+    server.add_argument("--port", type=int, default=8000)
     for command in (simulation, analysis):
         command.add_argument("--tariff", type=float, default=0.50)
         command.add_argument("--interval-minutes", type=int, default=15)
@@ -28,6 +31,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main() -> None:
     args = build_parser().parse_args()
+    if args.command == "serve":
+        import uvicorn
+
+        uvicorn.run("building_energy.api:app", host=args.host, port=args.port)
+        return
+
     readings = (
         simulate(
             building_id=args.building_id,
@@ -49,4 +58,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
