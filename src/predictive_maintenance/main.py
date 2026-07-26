@@ -20,11 +20,20 @@ def build_parser() -> argparse.ArgumentParser:
     simulation.add_argument("--points", type=int, default=48)
     analysis = commands.add_parser("analyze")
     analysis.add_argument("csv_file")
+    server = commands.add_parser("serve")
+    server.add_argument("--host", default="127.0.0.1")
+    server.add_argument("--port", type=int, default=8000)
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
+    if args.command == "serve":
+        import uvicorn
+
+        uvicorn.run("predictive_maintenance.api:app", host=args.host, port=args.port)
+        return
+
     readings = (
         simulate(
             equipment_id=args.equipment_id,
@@ -39,4 +48,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

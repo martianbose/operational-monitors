@@ -12,6 +12,8 @@ machine health, detects fault conditions, and prioritizes maintenance.
 - Estimate a rule-based remaining-useful-life range
 - Recommend a maintenance priority
 - Analyze CSV sensor data
+- Store readings persistently in SQLite
+- Submit sensor data and retrieve health assessments through FastAPI
 - Verify the core logic with automated tests
 
 ## Quick start
@@ -21,11 +23,19 @@ Requires Python 3.10 or newer.
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python -m pip install -e ".[test]"
 maintenance-monitor simulate --scenario bearing-wear
 maintenance-monitor analyze data/sample_readings.csv
 python -m unittest discover -s tests -v
 ```
+
+Start the API:
+
+```bash
+maintenance-monitor serve
+```
+
+Then open <http://127.0.0.1:8000/docs> to test every endpoint interactively.
 
 ## Demonstration thresholds
 
@@ -39,9 +49,7 @@ historical failure data.
 
 ## Roadmap
 
-1. SQLite persistence and FastAPI sensor ingestion
-2. Equipment health and maintenance dashboard
-3. Feature extraction and trend analysis
-4. ML-based fault classification and remaining useful life
-5. Alerting, work-order integration, and cloud deployment
-
+1. Equipment health and maintenance dashboard
+2. Feature extraction and trend analysis
+3. ML-based fault classification and remaining useful life
+4. Alerting, work-order integration, and cloud deployment
