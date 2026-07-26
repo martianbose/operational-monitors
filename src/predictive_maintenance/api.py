@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from .analysis import assess_equipment
@@ -67,16 +69,13 @@ app = FastAPI(
     description="Store equipment sensor readings and evaluate machine health.",
     lifespan=lifespan,
 )
+web_directory = Path(__file__).with_name("web")
+app.mount("/assets", StaticFiles(directory=web_directory), name="assets")
 
 
-@app.get("/")
-def root() -> dict[str, str]:
-    return {
-        "name": "Predictive Maintenance Monitor API",
-        "status": "running",
-        "documentation": "/docs",
-        "health": "/health",
-    }
+@app.get("/", response_class=FileResponse)
+def root() -> FileResponse:
+    return FileResponse(web_directory / "index.html")
 
 
 @app.get("/health")
@@ -193,4 +192,3 @@ def create_demo(
         "scenario": scenario,
         "readings_created": len(readings),
     }
-

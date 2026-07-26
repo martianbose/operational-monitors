@@ -37,6 +37,15 @@ maintenance-monitor serve
 
 Then open <http://127.0.0.1:8000/docs> to test every endpoint interactively.
 
+Open <http://127.0.0.1:8000> for the visual equipment-health dashboard.
+
+## Public deployment
+
+`render.yaml` defines a public Render web service. Connect this GitHub
+repository through **New → Blueprint** to deploy the dashboard and API. The
+free demo uses temporary SQLite storage, which can reset after a service
+restart. Use managed PostgreSQL for durable production data.
+
 ## Demonstration thresholds
 
 - Vibration above 4.5 mm/s is a warning; above 7.0 mm/s is critical.

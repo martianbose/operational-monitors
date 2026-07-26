@@ -35,3 +35,12 @@ sensor or simulator -> FastAPI -> SQLite -> health engine -> JSON assessment
 | `GET` | `/equipment/{id}/readings` | Retrieve sensor history |
 | `GET` | `/equipment/{id}/assessment` | Calculate health and maintenance priority |
 | `POST` | `/demo/{scenario}` | Generate demonstration sensor data |
+
+## Dashboard and deployment
+
+The dashboard displays portfolio health, critical assets, fault-event counts,
+maintenance priority, remaining-life ranges, and vibration, temperature, and
+current trends. It calls the same API available to external sensors.
+
+Render serves the application publicly using `render.yaml`, with `/health` as
+the deployment health check. SQLite remains temporary on the free hosted demo.
