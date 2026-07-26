@@ -35,6 +35,11 @@ class ApiTests(unittest.TestCase):
     def test_health(self) -> None:
         self.assertEqual(self.client.get("/health").json(), {"status": "ok"})
 
+    def test_root_serves_dashboard(self) -> None:
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("GridSight Energy", response.text)
+
     def test_ingest_list_and_summarize(self) -> None:
         self.add_reading(0, 100)
         self.add_reading(15, 130)
@@ -70,4 +75,3 @@ class ApiTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

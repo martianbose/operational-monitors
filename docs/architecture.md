@@ -39,3 +39,13 @@ meter or simulator -> FastAPI -> SQLite -> analysis engine -> JSON summary
 | `GET` | `/buildings/{id}/readings` | Retrieve a demand timeline |
 | `GET` | `/buildings/{id}/summary` | Calculate energy, cost, peak, and anomalies |
 | `POST` | `/demo/{scenario}` | Generate one day of demonstration data |
+
+## Dashboard and deployment
+
+The dashboard calls the same API used by external meters and integrations. It
+summarizes portfolio energy, cost, peak demand, and anomalies, while the
+building detail view charts the 15-minute load profile.
+
+Render serves the application publicly using the configuration in
+`render.yaml`. `/health` is the deployment health check. The hosted free demo
+uses temporary SQLite storage; PostgreSQL is the planned durable datastore.

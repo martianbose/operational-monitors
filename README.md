@@ -35,6 +35,15 @@ building-energy serve
 
 Then open <http://127.0.0.1:8000/docs> to test the endpoints interactively.
 
+Open <http://127.0.0.1:8000> for the visual energy-management dashboard.
+
+## Public deployment
+
+`render.yaml` defines a public Render web service. Connect this GitHub
+repository to Render using **New → Blueprint** to deploy the dashboard and API.
+The free demonstration service uses temporary SQLite storage, which can reset
+when the service restarts. Use managed PostgreSQL for durable production data.
+
 Run the tests:
 
 ```bash

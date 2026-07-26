@@ -22,3 +22,6 @@ test = ["httpx>=0.27,<1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+building_energy = ["web/*.html", "web/*.css", "web/*.js"]

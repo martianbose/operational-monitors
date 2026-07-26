@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: building-energy-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn building_energy.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: BUILDING_ENERGY_DB
+        value: /tmp/building_energy.db
+
