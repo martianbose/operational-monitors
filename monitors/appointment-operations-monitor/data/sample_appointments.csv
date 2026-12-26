@@ -1,0 +1,5 @@
+appointment_id,customer,provider,service,status
+APT-5008,Alicia Morgan,Maya Chen,Initial consultation,confirmed
+APT-5007,Leon Tan,Jon Bell,Technical assessment,confirmed
+APT-5006,Priya Nair,Amir Khan,Strategy session,completed
+APT-5005,Daniel Reed,Sofia Patel,Follow-up session,booked
