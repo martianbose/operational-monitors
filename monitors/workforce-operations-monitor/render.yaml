@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: workforce-operations-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: workforce-monitor serve --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: WORKFORCE_DB
+        value: /tmp/workforce.db
