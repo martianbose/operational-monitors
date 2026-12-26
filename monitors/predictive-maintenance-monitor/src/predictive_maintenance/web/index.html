@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Industrial equipment health and predictive maintenance intelligence.">
+    <title>Machine Sentinel</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/"><span class="mark">MS</span><span><strong>Machine Sentinel</strong><small>Predictive maintenance</small></span></a>
+      <div class="online"><i></i><span>Monitoring active</span><a href="/docs">API docs</a></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">Asset reliability center</p><h1>Know what fails<br><em>before it stops.</em></h1><p>Turn vibration, temperature, and motor-current signals into clear maintenance priorities.</p></div>
+        <div class="actions"><button class="primary" id="add-button">Add sensor reading</button><button class="secondary" id="refresh-button">Refresh</button></div>
+      </section>
+
+      <section class="metrics">
+        <article><span>Monitored assets</span><strong id="asset-count">—</strong><small>Equipment with sensor history</small></article>
+        <article><span>Average health</span><strong id="health-average">—</strong><small>Portfolio score out of 100</small></article>
+        <article class="critical"><span>Critical assets</span><strong id="critical-count">—</strong><small>Immediate attention required</small></article>
+        <article><span>Fault events</span><strong id="event-count">—</strong><small>Threshold crossings detected</small></article>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">Equipment fleet</p><h2>Maintenance queue</h2></div><small id="updated">Waiting for data</small></div>
+          <div class="table-wrap"><table><thead><tr><th>Equipment</th><th>Health</th><th>Condition</th><th>Priority</th></tr></thead><tbody id="asset-table"><tr><td class="empty" colspan="4">Loading equipment…</td></tr></tbody></table></div>
+        </article>
+        <aside class="panel lab">
+          <p class="eyebrow">Failure lab</p><h2>Generate sensor history</h2><p>Create 48 hourly observations and watch health change over time.</p>
+          <button data-scenario="normal"><b class="ok">✓</b><span><strong>Normal operation</strong><small>Stable equipment signals</small></span></button>
+          <button data-scenario="bearing-wear"><b class="warn">≈</b><span><strong>Bearing wear</strong><small>Progressive vibration growth</small></span></button>
+          <button data-scenario="overheating"><b class="bad">!</b><span><strong>Overheating</strong><small>Temperature and current rise</small></span></button>
+          <p class="feedback" id="scenario-feedback" role="status"></p>
+        </aside>
+      </section>
+
+      <section class="panel detail">
+        <div class="panel-head"><div><p class="eyebrow">Asset detail</p><h2 id="detail-title">Select equipment</h2></div><span class="badge neutral" id="detail-badge">No selection</span></div>
+        <div class="chart-wrap"><canvas id="signal-chart" aria-label="Equipment sensor trend chart"></canvas><p id="chart-empty">Choose an asset to view its sensor trends.</p></div>
+        <div class="legend"><span><i class="vibration"></i>Vibration</span><span><i class="temperature"></i>Temperature</span><span><i class="current"></i>Motor current</span></div>
+        <div class="facts">
+          <div><span>Latest vibration</span><strong>—</strong></div>
+          <div><span>Latest temperature</span><strong>—</strong></div>
+          <div><span>Latest current</span><strong>—</strong></div>
+          <div><span>Estimated RUL</span><strong>—</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="reading-dialog">
+      <form id="reading-form">
+        <div class="dialog-head"><div><p class="eyebrow">Sensor ingestion</p><h2>Add a reading</h2></div><button type="button" id="close-button">×</button></div>
+        <label>Equipment ID<input name="equipment_id" placeholder="MOTOR-001" maxlength="100" required></label>
+        <label>Vibration (mm/s)<input name="vibration_mm_s" type="number" min="0" step="0.01" value="2.2" required></label>
+        <label>Temperature (°C)<input name="temperature_c" type="number" min="-100" step="0.1" value="58" required></label>
+        <label>Motor current (A)<input name="current_a" type="number" min="0" step="0.1" value="12" required></label>
+        <label>Timestamp<input name="timestamp" type="datetime-local" required></label>
+        <p class="feedback" id="form-feedback" role="status"></p>
+        <button class="primary submit" type="submit">Store reading</button>
+      </form>
+    </dialog>
+  </body>
+</html>
+

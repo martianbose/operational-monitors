@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: predictive-maintenance-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn predictive_maintenance.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: PREDICTIVE_MAINTENANCE_DB
+        value: /tmp/predictive_maintenance.db
+
