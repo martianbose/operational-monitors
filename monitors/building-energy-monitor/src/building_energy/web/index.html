@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Commercial building energy, cost, and demand intelligence.">
+    <title>GridSight Energy</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    <script src="/assets/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true">G</span>
+        <span><strong>GridSight</strong><small>Energy intelligence</small></span>
+      </a>
+      <nav>
+        <span class="live"><i></i> System online</span>
+        <a href="/docs">API docs</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Portfolio performance</p>
+          <h1>Make every kilowatt<br><em>accountable.</em></h1>
+          <p>Track demand, quantify operating cost, and find energy waste across commercial buildings.</p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="add-button">Add meter reading</button>
+          <button class="quiet" id="refresh-button">Refresh</button>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <article><span>Buildings</span><strong id="building-count">—</strong><small>Connected properties</small></article>
+        <article><span>Total energy</span><strong id="energy-total">—</strong><small>kWh across stored intervals</small></article>
+        <article><span>Estimated cost</span><strong id="cost-total">—</strong><small>RM at configured tariff</small></article>
+        <article class="alert-card"><span>Anomalies</span><strong id="anomaly-total">—</strong><small>Demand and after-hours events</small></article>
+      </section>
+
+      <section class="layout">
+        <article class="panel portfolio">
+          <div class="panel-head">
+            <div><p class="eyebrow">Property portfolio</p><h2>Building performance</h2></div>
+            <small id="updated">Waiting for data</small>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Building</th><th>Energy</th><th>Peak demand</th><th>Alerts</th></tr></thead>
+              <tbody id="building-table"><tr><td colspan="4" class="empty">Loading buildings…</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="panel lab">
+          <p class="eyebrow">Scenario lab</p>
+          <h2>Generate a daily profile</h2>
+          <p>Create 96 quarter-hour readings and inspect the operating pattern.</p>
+          <button data-scenario="normal"><b class="good">✓</b><span><strong>Efficient day</strong><small>Expected occupancy profile</small></span></button>
+          <button data-scenario="after-hours-waste"><b class="warn">↗</b><span><strong>After-hours waste</strong><small>High evening baseload</small></span></button>
+          <button data-scenario="demand-spike"><b class="bad">!</b><span><strong>Demand spike</strong><small>Abnormal occupied peak</small></span></button>
+          <p id="scenario-status" class="status" role="status"></p>
+        </aside>
+      </section>
+
+      <section class="panel detail">
+        <div class="panel-head">
+          <div><p class="eyebrow">Load profile</p><h2 id="detail-title">Select a building</h2></div>
+          <span id="detail-badge" class="badge neutral">No selection</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="load-chart" aria-label="Building electricity demand timeline"></canvas>
+          <p id="chart-empty">Choose a building to view its daily demand curve.</p>
+        </div>
+        <div class="facts">
+          <div><span>Total energy</span><strong>—</strong></div>
+          <div><span>Peak demand</span><strong>—</strong></div>
+          <div><span>Estimated cost</span><strong>—</strong></div>
+          <div><span>Anomalies</span><strong>—</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="reading-dialog">
+      <form id="reading-form">
+        <div class="dialog-head"><div><p class="eyebrow">Meter ingestion</p><h2>Add a reading</h2></div><button type="button" id="close-button">×</button></div>
+        <label>Building ID<input name="building_id" placeholder="BLDG-001" maxlength="100" required></label>
+        <label>Demand (kW)<input name="demand_kw" type="number" min="0" max="100000" step="0.1" value="80" required></label>
+        <label>Timestamp<input name="timestamp" type="datetime-local" required></label>
+        <label class="check"><input name="occupied" type="checkbox" checked> Building is occupied</label>
+        <p id="form-status" class="status" role="status"></p>
+        <button class="primary submit" type="submit">Store reading</button>
+      </form>
+    </dialog>
+  </body>
+</html>
+
